@@ -1,11 +1,11 @@
-# AutoPayload — اتومات پیلود
+# AutoPayload
 
-> A modular payload mutation engine for **authorized** XSS & SQL injection testing.  
+> A modular payload mutation engine for **authorized** XSS, SQL injection, and layered encoding tests.  
 > Generate hundreds of filter-bypass variants from a single payload — in seconds.
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Version](https://img.shields.io/badge/version-13.0.0-orange)
+![Version](https://img.shields.io/badge/version-14.0.0-orange)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 ---
@@ -18,7 +18,7 @@ Use it exclusively on systems and applications that:
 - You **own**, or
 - You have **explicit written permission** to test.
 
-Unauthorized use against systems you do not own is illegal in most jurisdictions (including under Iran's Computer Crimes Law and the CFAA in the US) and may result in criminal prosecution. The author assumes **no liability** for misuse.
+Unauthorized use against systems you do not own is illegal in most jurisdictions and may result in criminal prosecution. The author assumes **no liability** for misuse.
 
 This tool does **not** perform exploitation, sends no requests, and touches no target systems — it only generates payload variants for you to test manually or via an authorized scanner.
 
@@ -26,10 +26,10 @@ This tool does **not** perform exploitation, sends no requests, and touches no t
 
 ## ✨ Features
 
-- **Two engines** — XSS (18 techniques) and SQL Injection (20 techniques)
+- **Three engines** — XSS (18 techniques), SQL Injection (20 techniques), and a layered ENCODE chain (7 techniques)
 - **Smart combinations** — automatic 2-way technique chaining per payload
 - **Multi-format reports** — TXT, JSON, and beautiful HTML
-- **Interactive TUI** — colored menus, progress bars, typewriter effect
+- **Interactive TUI** — clean, perfectly aligned menus with colors and progress bars
 - **Fully offline** — no network calls, no external dependencies
 - **Zero-config** — pure Python standard library, no `pip install` needed
 - **Modular design** — add a new technique with 2 lines of code
@@ -85,6 +85,18 @@ This tool does **not** perform exploitation, sends no requests, and touches no t
 | `tautology_substitution` | `1=1` → `'2@HI{'='2@HI{` |
 | `comment_extend` | Appends `#xomlsx` to break WAF signatures |
 | `quote_content_hex` | `'user'` → `0x75736572` |
+
+### ENCODE Engine (7)
+
+| Technique | Description |
+|---|---|
+| `url_encode` | Single URL encoding |
+| `double_url_encode` | Double URL encoding |
+| `triple_url_encode` | Triple URL encoding |
+| `html_entity` | HTML entity encoding |
+| `unicode_escape` | `\uXXXX` escape |
+| `hex_escape` | `\xNN` escape |
+| `base64_encode` | Base64 encoding |
 
 ---
 
